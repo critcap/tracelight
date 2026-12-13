@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tgz
+.tracelight/
+.env
+.env.*
+!.env.example
+__pycache__/
+.venv/
+*.egg-info/
+build/
+.DS_Store
+coverage/

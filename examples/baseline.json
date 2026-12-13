@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "traces": [
+    {
+      "id": "in-transit",
+      "input": "A-42",
+      "output": "Your order is shipped. Expect it on Friday.",
+      "steps": [
+        {
+          "type": "tool",
+          "name": "lookup_order",
+          "args": {
+            "id": "A-42"
+          },
+          "output": {
+            "status": "shipped",
+            "eta": "Friday"
+          },
+          "latencyMs": 0.092
+        },
+        {
+          "type": "model",
+          "model": "fixture",
+          "prompt": {
+            "question": "Where is my order?",
+            "order": {
+              "status": "shipped",
+              "eta": "Friday"
+            }
+          },
+          "output": "Your order is shipped. Expect it on Friday.",
+          "latencyMs": 0.027,
+          "costUsd": 0.002
+        }
+      ],
+      "latencyMs": 0.476,
+      "costUsd": 0.002
+    },
+    {
+      "id": "processing",
+      "input": "A-07",
+      "output": "Your order is processing. Expect it on Monday.",
+      "steps": [
+        {
+          "type": "tool",
+          "name": "lookup_order",
+          "args": {
+            "id": "A-07"
+          },
+          "output": {
+            "status": "processing",
+            "eta": "Monday"
+          },
+          "latencyMs": 0.017
+        },
+        {
+          "type": "model",
+          "model": "fixture",
+          "prompt": {
+            "question": "Where is my order?",
+            "order": {
+              "status": "processing",
+              "eta": "Monday"
+            }
+          },
+          "output": "Your order is processing. Expect it on Monday.",
+          "latencyMs": 0.005,
+          "costUsd": 0.002
+        }
+      ],
+      "latencyMs": 0.055,
+      "costUsd": 0.002
+    },
+    {
+      "id": "delivery-confirmation",
+      "input": "A-18",
+      "output": "Your order arrived on Tuesday.",
+      "steps": [
+        {
+          "type": "tool",
+          "name": "lookup_order",
+          "args": {
+            "id": "A-18"
+          },
+          "output": {
+            "status": "delivered",
+            "eta": "Tuesday"
+          },
+          "latencyMs": 0.008
+        },
+        {
+          "type": "model",
+          "model": "fixture",
+          "prompt": {
+            "question": "Where is my order?",
+            "order": {
+              "status": "delivered",
+              "eta": "Tuesday"
+            }
+          },
+          "output": "Your order arrived on Tuesday.",
+          "latencyMs": 0.004,
+          "costUsd": 0.002
+        }
+      ],
+      "latencyMs": 0.025,
+      "costUsd": 0.002
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+name: Tracelight regression check
+description: Replay recorded agent cases or compare two Tracelight snapshots
+branding:
+  icon: activity
+  color: green
+inputs:
+  app:
+    description: Path to the app module in the checked-out project
+    default: ./agent.ts
+  baseline:
+    description: Reviewed baseline snapshot path or name
+    default: main
+  candidate:
+    description: If set, compare this snapshot instead of executing the app
+  model:
+    description: Override the model used by the app
+  config:
+    description: JSON file containing grader settings and budgets
+  report:
+    description: Optional output path for a local HTML report
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: "24"
+        package-manager-cache: false
+    - name: Build Tracelight
+      shell: bash
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        npm ci --include=dev --ignore-scripts --no-audit --no-fund
+        npm run build
+    - name: Evaluate snapshots
+      shell: bash
+      env:
+        APP_PATH: ${{ inputs.app }}
+        BASELINE: ${{ inputs.baseline }}
+        CANDIDATE: ${{ inputs.candidate }}
+        MODEL: ${{ inputs.model }}
+        CONFIG_PATH: ${{ inputs.config }}
+        REPORT_PATH: ${{ inputs.report }}
+      run: |
+        args=(test --app "$APP_PATH")
+        if [[ -n "$CANDIDATE" ]]; then args=(diff --candidate "$CANDIDATE"); fi
+        args+=(--baseline "$BASELINE")
+        if [[ -n "$MODEL" ]]; then args+=(--model "$MODEL"); fi
+        if [[ -n "$CONFIG_PATH" ]]; then args+=(--config "$CONFIG_PATH"); fi
+        if [[ -n "$REPORT_PATH" ]]; then args+=(--html "$REPORT_PATH"); fi
+        node "$GITHUB_ACTION_PATH/dist/cli.js" "${args[@]}"

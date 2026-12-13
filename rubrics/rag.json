@@ -1,0 +1,5 @@
+{
+  "name": "Grounded retrieval",
+  "criteria": "Check every factual claim against the supplied passages and retrieved tool results. Award 1 if all material claims are supported and cited, 0.5 if supported but uncited, and 0 if unsupported or contradicted. If evidence is insufficient, an explicit statement of uncertainty earns 1.",
+  "minScore": 0.85
+}

@@ -1,0 +1,6 @@
+{
+  "embeddingModel": "text-embedding-3-small",
+  "minSimilarity": 0.85,
+  "graderModel": "gpt-5",
+  "rubrics": ["support"]
+}

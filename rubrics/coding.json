@@ -1,0 +1,5 @@
+{
+  "name": "Coding task completion",
+  "criteria": "Check the change against the requested behavior, the diff and recorded test results. Award 1 for a focused change with evidence of a passing targeted test, 0.5 for a plausible change with incomplete validation, and 0 for an unrelated change or an unsupported claim of successful testing.",
+  "minScore": 0.75
+}

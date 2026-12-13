@@ -1,0 +1,5 @@
+{
+  "maxCostUsd": 0.005,
+  "maxCostIncreasePct": 25,
+  "maxLatencyMs": 500
+}

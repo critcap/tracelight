@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "critcap-tracelight"
+version = "0.1.0"
+description = "Python recorder and fixture replay for Tracelight"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+
+[project.urls]
+Repository = "https://github.com/critcap/tracelight"

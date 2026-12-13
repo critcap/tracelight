@@ -1,0 +1,51 @@
+{
+  "name": "@critcap/tracelight",
+  "version": "0.1.0",
+  "description": "Snapshot testing and regression gates for LLM applications and tool-using agents",
+  "license": "MIT",
+  "repository": "github:critcap/tracelight",
+  "keywords": [
+    "llm",
+    "evals",
+    "snapshot-testing",
+    "agents",
+    "regression-testing"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "tracelight": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "rubrics",
+    "assets/icon.svg"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "prepare": "npm run build",
+    "test": "npm run build && tsc -p tsconfig.examples.json && node --test test/*.test.mjs",
+    "test:python": "python3 -m unittest discover -s python/tests",
+    "format": "prettier --write src examples test",
+    "format:check": "prettier --check src examples test",
+    "demo": "node dist/cli.js record --app examples/support.ts --baseline demo --force && node dist/cli.js test --baseline demo --app examples/support.ts --html .tracelight/demo.html",
+    "demo:regression": "node dist/cli.js test --app examples/support.ts --baseline demo --model buggy --config examples/gates.json --html .tracelight/regression.html"
+  },
+  "dependencies": {
+    "diff": "^8.0.4",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.3"
+  }
+}

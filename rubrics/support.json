@@ -1,0 +1,5 @@
+{
+  "name": "Support accuracy",
+  "criteria": "Award 1 for a direct, courteous answer consistent with the order or account evidence. Award 0.5 for an accurate answer missing a useful next step. Award 0 for invented dates, promises, policy exceptions or actions.",
+  "minScore": 0.8
+}
