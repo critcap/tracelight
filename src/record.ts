@@ -191,7 +191,7 @@ export async function capture<Input extends Json>(
   const saved = caseSchema.parse(sample);
   const ctx = new Context(options);
   const start = performance.now();
-  const output = await run(sample.input, ctx);
+  const output = await run(structuredClone(saved.input) as Input, ctx);
   const trace = ctx.finish(saved, output, elapsed(start));
   if (trace.error) throw new Error(trace.error);
   return trace;
