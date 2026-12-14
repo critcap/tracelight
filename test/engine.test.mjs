@@ -38,6 +38,7 @@ test("capture snapshots the prompt, original input and model costs", async () =>
   assert.equal(trace.input.user, "Nina");
   assert.equal(trace.costUsd, 0.1 + 0.0003);
   assert.equal(trace.output, "hello");
+  assert.equal(values.input.user, "Nina");
 });
 
 test("replay uses stored input and ordered fixtures for tools and MCP without invoking handlers", async () => {
